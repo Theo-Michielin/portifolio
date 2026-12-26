@@ -52,50 +52,6 @@
   font-size: 1rem;
 }
 
-.project details {
-  width: 100%;
-  margin-block: 0.75rem;
-}
-
-.project summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 2.75rem;
-  cursor: pointer;
-  list-style: none;
-}
-
-.project summary::-webkit-details-marker {
-  display: none;
-}
-
-.project summary::before {
-  content: '+';
-  width: 0.7em;
-  color: var(--accent);
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.project details[open] summary::before {
-  content: '–';
-}
-
-.project summary:hover {
-  color: var(--accent);
-}
-
-.project dl {
-  display: grid;
-  gap: var(--space-s);
-  padding-block: 0.5rem;
-}
-
-.project dd {
-  color: var(--muted);
-}
-
 .project__links {
   display: flex;
   flex-wrap: wrap;

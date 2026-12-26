@@ -1,0 +1,78 @@
+.project-details {
+  width: 100%;
+  margin-block: 0.75rem;
+}
+
+.project-details button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.project-details button:hover {
+  color: var(--accent);
+}
+
+/* O sinal de mais gira e vira um x quando os detalhes estão abertos. */
+.project-details button::before {
+  content: '+';
+  color: var(--accent);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: rotate 0.4s ease;
+}
+
+.project-details button[aria-expanded='true']::before {
+  rotate: 45deg;
+}
+
+/* Animar a linha de 0fr até 1fr abre o conteúdo na altura exata do texto. */
+.project-details__content {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.35s ease,
+    visibility 0.45s;
+}
+
+.project-details button[aria-expanded='true'] + .project-details__content {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.project-details dl {
+  display: grid;
+  gap: var(--space-s);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.project-details dl > :first-child {
+  padding-top: 0.5rem;
+}
+
+.project-details dl > :last-child {
+  padding-bottom: 0.5rem;
+}
+
+.project-details dd {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-details__content,
+  .project-details button::before {
+    transition: none;
+  }
+}

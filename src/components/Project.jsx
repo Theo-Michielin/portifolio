@@ -1,5 +1,6 @@
 import { Icon } from './Icon'
 import './Project.css'
+import { ProjectDetails } from './ProjectDetails'
 import { ProjectVisual } from './ProjectVisual'
 
 export function Project({ project }) {
@@ -22,17 +23,7 @@ export function Project({ project }) {
           ))}
         </ul>
 
-        <details>
-          <summary>Detalhes</summary>
-          <dl>
-            {details.map((detail) => (
-              <div key={detail.title}>
-                <dt>{detail.title}</dt>
-                <dd>{detail.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </details>
+        <ProjectDetails details={details} />
 
         <div className="project__links">
           {demo && <a href={demo}>Abrir projeto</a>}

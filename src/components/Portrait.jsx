@@ -11,9 +11,6 @@ export function Portrait({ ref }) {
           <span>Sua foto aqui</span>
         )}
       </div>
-      <span className="portrait__tag" aria-hidden="true">
-        eu
-      </span>
     </div>
   )
 }
