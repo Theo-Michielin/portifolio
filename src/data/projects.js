@@ -64,7 +64,7 @@ export const projects = [
     title: 'Lista de tarefas',
     summary: 'Tarefas de uma API no React, mesmo quando o servidor demora ou falha.',
     kind: 'Exercício de aula',
-    role: 'A base e o CSS vieram prontos. Fiz a busca e os estados da tela.',
+    role: 'Base e CSS vieram prontos. Fiz a busca e os estados da tela.',
     technologies: ['React', 'Axios', 'Vite'],
     repository: 'https://github.com/Theo-Michielin/Docker-Front',
     demo: null,
