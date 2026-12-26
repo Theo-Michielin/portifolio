@@ -3,4 +3,6 @@
   width: 1.25em;
   height: 1.25em;
   fill: currentColor;
+  /* As letras da Jost ficam um pouco acima do centro da linha. */
+  translate: 0 -0.055em;
 }
