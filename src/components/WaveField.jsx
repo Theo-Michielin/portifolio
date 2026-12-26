@@ -5,8 +5,12 @@ import './WaveField.css'
 const CRESTS_PER_SECOND = 0.35
 const FULL_TURN = Math.PI * 2
 
+function isNarrow(canvas) {
+  return canvas.clientWidth < 700
+}
+
 function wavelengthFor(canvas) {
-  return canvas.clientWidth < 700 ? 38 : 54
+  return isNarrow(canvas) ? 38 : 54
 }
 
 // A onda perde força quanto mais longe está da fonte.
@@ -54,6 +58,24 @@ function drawWaves(canvas, first, second, phase) {
   }
 }
 
+// Marca de onde sai a onda de quem está visitando o site.
+function drawVisitor(canvas, position) {
+  const context = canvas.getContext('2d')
+  const styles = getComputedStyle(canvas)
+
+  context.globalAlpha = 1
+  context.fillStyle = styles.getPropertyValue('--ink')
+  context.beginPath()
+  context.arc(position.x, position.y, 5, 0, FULL_TURN)
+  context.roundRect(position.x + 12, position.y - 14, 56, 28, 14)
+  context.fill()
+
+  context.fillStyle = styles.getPropertyValue('--ground')
+  context.font = `500 17px ${styles.fontFamily}`
+  context.textAlign = 'center'
+  context.fillText('você', position.x + 40, position.y + 5)
+}
+
 // Ajusta a resolução do canvas ao tamanho na tela para as linhas ficarem nítidas.
 function fitCanvasToScreen(canvas) {
   const pixelRatio = Math.min(window.devicePixelRatio, 2)
@@ -72,10 +94,12 @@ function centerOf(element, canvas) {
 }
 
 // Sem cursor, a segunda fonte passeia devagar, abaixo e à esquerda da primeira.
-function restingPosition(first, wavelength, time) {
+function restingPosition(canvas, first, time) {
+  const wavelength = wavelengthFor(canvas)
+  const crestsBelow = isNarrow(canvas) ? 1.2 : 4.2
   return {
-    x: first.x - wavelength * (5.5 + Math.sin(time * 0.3)),
-    y: first.y + wavelength * (4.5 + Math.cos(time * 0.23)),
+    x: Math.max(24, first.x - wavelength * (5.4 + 0.6 * Math.sin(time * 0.3))),
+    y: first.y + wavelength * (crestsBelow + 0.4 * Math.cos(time * 0.23)),
   }
 }
 
@@ -88,11 +112,7 @@ export function WaveField({ sourceRef, isMoving }) {
     const canvas = canvasRef.current
     const area = canvas.parentElement
     const rest = () =>
-      restingPosition(
-        centerOf(sourceRef.current, canvas),
-        wavelengthFor(canvas),
-        timeRef.current,
-      )
+      restingPosition(canvas, centerOf(sourceRef.current, canvas), timeRef.current)
     let pointer = null
     let second = rest()
     let frameId
@@ -101,6 +121,7 @@ export function WaveField({ sourceRef, isMoving }) {
     const draw = () => {
       const phase = (timeRef.current * CRESTS_PER_SECOND) % 1
       drawWaves(canvas, centerOf(sourceRef.current, canvas), second, phase)
+      drawVisitor(canvas, second)
     }
 
     const animate = (now) => {
@@ -145,6 +166,8 @@ export function WaveField({ sourceRef, isMoving }) {
       if (isMoving && entry.isIntersecting) frameId = requestAnimationFrame(animate)
     })
 
+    // O nome "você" usa a fonte do site, que pode chegar depois do primeiro desenho.
+    document.fonts.ready.then(draw)
     resizeObserver.observe(canvas)
     resizeObserver.observe(sourceRef.current)
     visibilityObserver.observe(canvas)

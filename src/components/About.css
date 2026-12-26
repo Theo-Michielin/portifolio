@@ -1,28 +1,95 @@
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-m) var(--space-l);
+}
+
 .about__text {
-  max-width: 24em;
+  display: grid;
+  gap: var(--space-s);
+  font-size: var(--text-large);
+  line-height: 1.4;
+}
+
+.about__text p + p {
+  color: var(--muted);
+}
+
+/* Cada etapa começa em uma crista da onda. */
+.path {
   margin-top: var(--space-l);
-  font-size: clamp(1.6rem, 3.4vw, 2.9rem);
+}
+
+.path svg {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--line);
+}
+
+.path path {
+  vector-effect: non-scaling-stroke;
+}
+
+.path ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.path li {
+  position: relative;
+  padding: 1.25rem 2rem 0 0;
+}
+
+.path li::before {
+  content: '';
+  position: absolute;
+  top: calc(-4.05rem - 0.5rem);
+  left: -0.5rem;
+  width: 1rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* A última etapa ainda não aconteceu. */
+.path li:last-child::before {
+  background: var(--ground);
+}
+
+.path h3 {
+  font-size: 1.35rem;
   line-height: 1.2;
 }
 
-.about__lists {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: var(--space-m) var(--space-l);
-  margin-top: var(--space-l);
-}
-
-.about__lists h3 {
-  margin-bottom: 0.5rem;
+.path p {
+  margin-top: 0.4rem;
   color: var(--muted);
-  font-size: 1rem;
 }
 
-.about__lists li + li {
-  margin-top: 0.75rem;
-}
+@media (max-width: 44rem) {
+  .about,
+  .path ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-.about__lists span {
-  display: block;
-  color: var(--muted);
+  .path svg {
+    display: none;
+  }
+
+  .path li {
+    padding: 0 0 2rem 1.75rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .path li:last-child {
+    padding-bottom: 0;
+  }
+
+  .path li::before {
+    top: 0.3rem;
+  }
 }

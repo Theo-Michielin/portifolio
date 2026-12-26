@@ -2,7 +2,8 @@
   color-scheme: dark;
 
   --ground: #07171a;
-  --surface: #10272b;
+  --surface: #0e2428;
+  --edge: #23434a;
   --line: #a9cdcb;
   --ink: #eaf3f1;
   --muted: #93abab;
@@ -10,12 +11,14 @@
 
   --font: 'Jost', 'Futura', 'Century Gothic', sans-serif;
   --text-small: 1rem;
-  --text-large: clamp(1.3rem, 2vw, 1.75rem);
+  --text-large: clamp(1.3rem, 2vw, 1.6rem);
+  --radius: 1.25rem;
 
   --space-s: 1rem;
   --space-m: clamp(1.5rem, 3vw, 2.5rem);
   --space-l: clamp(2.5rem, 6vw, 5rem);
-  --space-xl: clamp(6rem, 13vw, 12rem);
+  --space-xl: clamp(5rem, 10vw, 9rem);
 
-  --page-margin: clamp(1.25rem, 6vw, 7rem);
+  /* Em telas largas, a margem cresce e o conteúdo para em 82rem. */
+  --page-margin: max(clamp(1.25rem, 6vw, 7rem), (100vw - 82rem) / 2);
 }

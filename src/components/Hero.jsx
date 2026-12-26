@@ -31,7 +31,10 @@ export function Hero() {
       <Portrait ref={portraitRef} />
 
       <div className="hero__note">
-        <p>Mova o cursor ou toque na tela: você é a segunda onda.</p>
+        <p>
+          Pense em duas pedras caindo na água. Uma sou eu, a outra é você. Onde as ondas se
+          encontram, acende um ponto.
+        </p>
         <button type="button" onClick={() => setIsMoving(!isMoving)}>
           {isMoving ? 'Pausar' : 'Animar'}
         </button>

@@ -1,0 +1,51 @@
+.project-visual {
+  position: relative;
+  display: grid;
+  align-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.project-visual img {
+  border-radius: 0.6rem;
+  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 35%);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project-visual--provisoes {
+  aspect-ratio: auto;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background: #0a5a51;
+}
+
+.project-visual--resgate {
+  background: #40231e;
+}
+
+.project-visual--tarefas {
+  background: #26345f;
+}
+
+/* A tela de erro fica na frente da lista. */
+.project-visual--tarefas img {
+  position: absolute;
+  left: 7%;
+  top: 12%;
+  width: 72%;
+}
+
+.project-visual--tarefas img + img {
+  left: 32%;
+  top: 46%;
+  width: 62%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project:hover .project-visual img {
+    transform: translateY(-0.5rem);
+  }
+
+  .project:hover .project-visual img + img {
+    transform: translate(0.5rem, 0.25rem);
+  }
+}

@@ -2,12 +2,33 @@
   position: absolute;
   inset: 0 0 auto;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
   padding: var(--space-s) var(--page-margin);
+}
+
+.header__mark {
+  padding-block: 0.5rem;
+}
+
+.header__mark svg {
+  display: block;
+  width: 2.75rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.header__mark .header__crossing {
+  fill: var(--accent);
+  stroke: none;
 }
 
 .header nav {
   display: flex;
-  gap: var(--space-m);
+  gap: clamp(0.9rem, 3vw, 2.5rem);
 }
 
 .header nav a {
@@ -23,6 +44,7 @@
   position: absolute;
   left: var(--page-margin);
   top: 0.75rem;
+  z-index: 1;
   padding: 0.6rem 1rem;
   background: var(--ink);
   color: var(--ground);
@@ -30,4 +52,20 @@
 
 .skip-link:not(:focus) {
   transform: translateY(-200%);
+}
+
+@media (max-width: 23rem) {
+  .header__mark {
+    display: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .header nav {
+    font-size: 1rem;
+  }
+
+  .header__mark svg {
+    width: 2rem;
+  }
 }

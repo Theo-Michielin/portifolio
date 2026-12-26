@@ -1,35 +1,26 @@
+import { Icon } from './Icon'
 import './Project.css'
+import { ProjectVisual } from './ProjectVisual'
 
 export function Project({ project }) {
-  const { title, summary, context, technologies, repository, demo, image, details } = project
+  const { id, title, summary, kind, role, technologies, repository, demo, screens, details } =
+    project
 
   return (
-    <article className={image ? 'project project--with-image' : 'project'}>
-      {image && (
-        <img
-          className="project__image"
-          src={image.src}
-          width={image.width}
-          height={image.height}
-          alt={image.alt}
-          loading="lazy"
-        />
-      )}
-
-      <h3>{title}</h3>
+    <article className="project" id={id}>
+      <ProjectVisual id={id} screens={screens} />
 
       <div className="project__text">
+        <p className="project__kind">{kind}</p>
+        <h3>{title}</h3>
         <p className="project__summary">{summary}</p>
-        <p className="project__context">
-          {context}
-          <br />
-          {technologies}
-        </p>
+        <p className="project__role">{role}</p>
 
-        <div className="project__links">
-          {demo && <a href={demo}>Abrir projeto</a>}
-          {repository ? <a href={repository}>Código</a> : <span>Código privado da equipe</span>}
-        </div>
+        <ul className="tags" aria-label="Tecnologias">
+          {technologies.map((technology) => (
+            <li key={technology}>{technology}</li>
+          ))}
+        </ul>
 
         <details>
           <summary>Detalhes</summary>
@@ -42,6 +33,18 @@ export function Project({ project }) {
             ))}
           </dl>
         </details>
+
+        <div className="project__links">
+          {demo && <a href={demo}>Abrir projeto</a>}
+          {repository ? (
+            <a href={repository}>
+              <Icon name="github" />
+              Código no GitHub
+            </a>
+          ) : (
+            <span>Código privado da equipe</span>
+          )}
+        </div>
       </div>
     </article>
   )

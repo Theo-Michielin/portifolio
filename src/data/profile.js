@@ -11,11 +11,8 @@ export const profile = {
   resume: null, // 'curriculo.pdf', com o arquivo dentro da pasta public
 }
 
-export const education = [
-  { course: 'Engenharia Física', school: 'UFRGS', status: 'ingressando' },
-  { course: 'Técnico em Informática para Internet', school: 'IFRS', status: 'concluído' },
+export const path = [
+  { title: 'Técnico em Informática para Internet', text: 'IFRS, concluído' },
+  { title: 'Engenharia Física', text: 'UFRGS, ingressando' },
+  { title: 'Primeira vaga em desenvolvimento web', text: 'Estágio ou júnior: é o que busco agora' },
 ]
-
-export const projectSkills = ['React', 'Laravel', 'PHP', 'HTML', 'CSS']
-
-export const classroomTools = ['Git', 'Docker', 'React Router', 'SWR', 'Axios', 'Vite']

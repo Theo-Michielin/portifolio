@@ -1,18 +1,33 @@
 .portrait {
+  position: relative;
+  width: clamp(11rem, 27vw, 25rem);
+}
+
+.portrait__frame {
   display: grid;
   grid-template: 100% / 100%;
   place-items: center;
-  text-align: center;
-  width: clamp(11rem, 27vw, 25rem);
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 50%;
   background: var(--surface);
   color: var(--muted);
+  text-align: center;
 }
 
 .portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.portrait__tag {
+  position: absolute;
+  left: 8%;
+  bottom: 10%;
+  padding: 0.05rem 0.9rem 0.15rem;
+  border-radius: 2rem;
+  background: var(--accent);
+  color: var(--ground);
+  font-weight: 500;
 }

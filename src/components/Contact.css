@@ -3,47 +3,65 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  min-height: min(100svh, 56rem);
+  margin-top: var(--space-l);
   padding: var(--space-xl) var(--page-margin) var(--space-m);
   overflow: hidden;
 }
 
 .contact__source {
   position: absolute;
-  top: 38%;
+  top: 30%;
   right: 16%;
-  width: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--accent);
+  color: var(--ground);
+  font-weight: 500;
 }
 
 .contact h2 {
-  max-width: 7em;
-  font-size: clamp(3.25rem, 9.5vw, 9.5rem);
-  line-height: 0.95;
+  font-size: clamp(3rem, 7.5vw, 7rem);
+}
+
+.contact__text {
+  margin-top: var(--space-s);
+  font-size: var(--text-large);
 }
 
 .contact__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: auto var(--space-l);
+  padding-top: var(--space-xl);
+}
+
+.contact__list li > * {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s) var(--space-m);
-  margin-top: var(--space-l);
-  font-size: var(--text-large);
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.contact__list a:hover {
+  background: var(--accent);
+  color: var(--ground);
 }
 
 .contact__list span {
   color: var(--muted);
 }
 
-@media (max-width: 44rem) {
-  .contact__source {
-    top: 72%;
-  }
-
-  .contact__list {
-    flex-direction: column;
-  }
+.contact__list .icon {
+  width: 1.6rem;
+  height: 1.6rem;
 }
 
 .contact__footer {
@@ -51,8 +69,23 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-s) var(--space-m);
-  margin-top: auto;
-  padding-top: var(--space-l);
   color: var(--muted);
   font-size: var(--text-small);
+}
+
+@media (max-width: 64rem) {
+  .contact__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 44rem) {
+  .contact__source {
+    top: 34%;
+  }
+
+  .contact__list {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 15rem;
+  }
 }

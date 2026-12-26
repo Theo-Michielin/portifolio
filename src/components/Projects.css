@@ -1,8 +1,21 @@
 .projects {
   display: grid;
-  gap: var(--space-xl);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
 }
 
 .projects > h2 {
-  margin-bottom: calc(var(--space-l) - var(--space-xl));
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-s);
+}
+
+/* O primeiro projeto ocupa a linha inteira. */
+.projects > h2 + .project {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 52rem) {
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

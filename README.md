@@ -2,7 +2,7 @@
 
 Site pessoal com meus projetos, habilidades, formação e contato. Feito com React, Vite e CSS puro.
 
-A capa é uma simulação de interferência, desenhada em canvas. A foto emite uma onda, o cursor emite outra e os pontos marcam onde as cristas se cruzam.
+A capa é uma simulação de interferência, desenhada em canvas. Funciona como duas pedras caindo na água: a foto emite uma onda, o cursor emite outra e os pontos marcam onde elas se encontram.
 
 ## Como rodar
 
@@ -28,7 +28,7 @@ Depois é só abrir http://localhost:5173.
 index.html          título, descrição e dados para buscadores
 public/             favicon, robots.txt e imagem de compartilhamento
 src/
-├── data/           textos dos projetos, formação e contato
+├── data/           textos dos projetos, habilidades, formação e contato, mais os ícones
 ├── components/     cada componente com o seu CSS ao lado
 ├── styles/         cores, fontes, espaçamentos e estilos gerais
 ├── waves.js        cálculo das cristas e dos cruzamentos
@@ -40,7 +40,7 @@ Para mudar um texto, quase sempre basta editar um arquivo em `src/data`.
 ## Decisões
 
 - **Sem roteador nem biblioteca de componentes.** É uma página só, e o CSS dá conta do layout.
-- **Conteúdo separado dos componentes.** Para incluir um projeto, basta mais um item em `src/data/projects.js`.
+- **Conteúdo separado dos componentes.** Para incluir um projeto, basta mais um item em `src/data/projects.js`, com as telas em `screens`.
 - **Animação com limite.** Ela para quando a capa sai da tela, tem botão de pausa e começa parada para quem prefere menos movimento.
 
 ## Antes de publicar

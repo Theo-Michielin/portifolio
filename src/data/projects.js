@@ -1,20 +1,25 @@
 import provisionsScreen from '../assets/provisoes.webp'
+import tasksErrorScreen from '../assets/tarefas-erro.webp'
+import tasksListScreen from '../assets/tarefas-lista.webp'
 
 export const projects = [
   {
     id: 'provisoes',
     title: 'Provisões',
     summary: 'Rendas e gastos fixos lançados com antecedência em um app de finanças.',
-    context: 'Projeto em equipe. Fiz este módulo.',
-    technologies: 'Laravel, PHP, Blade e PHPUnit',
+    kind: 'Projeto em equipe',
+    role: 'Fiz este módulo inteiro, do banco à tela.',
+    technologies: ['Laravel', 'PHP', 'Blade', 'PHPUnit'],
     repository: null,
     demo: null,
-    image: {
-      src: provisionsScreen,
-      width: 1648,
-      height: 774,
-      alt: 'Tela de provisões com dados fictícios: entradas à esquerda e saídas à direita.',
-    },
+    screens: [
+      {
+        src: provisionsScreen,
+        width: 1648,
+        height: 774,
+        alt: 'Tela de provisões com dados fictícios: entradas à esquerda e saídas à direita.',
+      },
+    ],
     details: [
       {
         title: 'O que fiz',
@@ -34,8 +39,9 @@ export const projects = [
     id: 'resgate',
     title: 'Resgate de PHP legado',
     summary: 'Plano para levar um sistema antigo do PHP 7.4 ao 8.4 sem perder dados.',
-    context: 'Projeto individual, em planejamento.',
-    technologies: 'PHP e MySQL',
+    kind: 'Em planejamento',
+    role: 'Projeto individual. O estudo está pronto, o código ainda não.',
+    technologies: ['PHP', 'MySQL'],
     repository: 'https://github.com/Theo-Michielin/resgate-php-legado',
     demo: null,
     details: [
@@ -57,10 +63,25 @@ export const projects = [
     id: 'tarefas',
     title: 'Lista de tarefas',
     summary: 'Tarefas de uma API no React, mesmo quando o servidor demora ou falha.',
-    context: 'Exercício de aula. A base e o CSS vieram prontos.',
-    technologies: 'React, Axios e Vite',
+    kind: 'Exercício de aula',
+    role: 'A base e o CSS vieram prontos. Fiz a busca e os estados da tela.',
+    technologies: ['React', 'Axios', 'Vite'],
     repository: 'https://github.com/Theo-Michielin/Docker-Front',
     demo: null,
+    screens: [
+      {
+        src: tasksListScreen,
+        width: 1056,
+        height: 543,
+        alt: 'Lista de tarefas de exemplo em uma folha de caderno.',
+      },
+      {
+        src: tasksErrorScreen,
+        width: 1056,
+        height: 401,
+        alt: 'A mesma tela avisando que o servidor está fora do ar, com o botão Tentar novamente.',
+      },
+    ],
     details: [
       {
         title: 'O que fiz',
