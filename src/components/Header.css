@@ -1,0 +1,37 @@
+.header {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  padding: var(--space-2) var(--page-margin);
+  color: var(--white);
+}
+
+.header__links {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.header__links a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  text-decoration: none;
+}
+
+.header__links a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+.skip-link {
+  position: absolute;
+  top: -5rem;
+  padding: var(--space-1) var(--space-2);
+  background: var(--white);
+  color: var(--green-ink);
+}
+
+.skip-link:focus {
+  top: var(--space-1);
+}

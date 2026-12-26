@@ -1,0 +1,58 @@
+.hero {
+  background: var(--green);
+  color: var(--white);
+}
+
+.hero__intro {
+  padding: 5.5rem var(--page-margin) var(--space-4);
+}
+
+.hero__name {
+  font-size: clamp(3.6rem, 17vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+.hero__role {
+  max-width: 27em;
+  margin-top: var(--space-3);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.45;
+}
+
+.hero__goal {
+  max-width: 27em;
+  margin-top: var(--space-2);
+  color: var(--mint);
+  font-size: clamp(1.0625rem, 1.3vw, 1.2rem);
+}
+
+.hero__goal strong {
+  color: var(--white);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: min(100svh, 60rem);
+  }
+
+  .hero__intro {
+    align-self: center;
+    padding-block: 6rem var(--space-5);
+  }
+
+  .hero__name {
+    font-size: clamp(5.5rem, 9.6vw, 10rem);
+  }
+}
