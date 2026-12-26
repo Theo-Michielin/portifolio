@@ -13,7 +13,6 @@ export function Skills() {
             <Icon name={skill.icon} />
             <h3>{skill.name}</h3>
             <p>{skill.text}</p>
-            <a href={skill.project.href}>{skill.project.title}</a>
           </li>
         ))}
       </ul>
