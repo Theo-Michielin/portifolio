@@ -5,7 +5,7 @@ export const profile = {
   fullName: 'Théo Haag Coelho Michielin',
   github: 'https://github.com/Theo-Michielin',
   siteRepository: 'https://github.com/Theo-Michielin/portifolio',
-  photo: null, // 'foto.jpg', com o arquivo dentro da pasta public
+  photo: 'foto.webp', // arquivo dentro da pasta public
   email: null, // 'nome@exemplo.com'
   linkedin: null, // 'https://www.linkedin.com/in/usuario'
   resume: null, // 'curriculo.pdf', com o arquivo dentro da pasta public
