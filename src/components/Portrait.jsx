@@ -5,11 +5,7 @@ export function Portrait({ ref }) {
   return (
     <div className="portrait" ref={ref}>
       <div className="portrait__frame">
-        {profile.photo ? (
-          <img src={profile.photo} alt={`Foto de ${profile.name}`} />
-        ) : (
-          <span>Sua foto aqui</span>
-        )}
+        <img src={profile.photo} alt={`Foto de ${profile.name}`} />
       </div>
     </div>
   )

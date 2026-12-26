@@ -40,7 +40,7 @@
   padding-top: var(--space-xl);
 }
 
-.contact__list li > * {
+.contact__list a {
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -53,10 +53,6 @@
 .contact__list a:hover {
   background: var(--accent);
   color: var(--ground);
-}
-
-.contact__list span {
-  color: var(--muted);
 }
 
 .contact__list .icon {
@@ -73,7 +69,7 @@
   font-size: var(--text-small);
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 88rem) {
   .contact__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

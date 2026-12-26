@@ -3,15 +3,10 @@
 }
 
 .portrait__frame {
-  display: grid;
-  grid-template: 100% / 100%;
-  place-items: center;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 50%;
   background: var(--surface);
-  color: var(--muted);
-  text-align: center;
 }
 
 .portrait img {

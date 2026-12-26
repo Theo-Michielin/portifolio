@@ -1,14 +1,13 @@
 // Dados pessoais usados em todo o site.
-// Enquanto um campo estiver com null, a página mostra um espaço reservado.
 export const profile = {
   name: 'Théo Michielin',
   fullName: 'Théo Haag Coelho Michielin',
   github: 'https://github.com/Theo-Michielin',
   siteRepository: 'https://github.com/Theo-Michielin/portifolio',
   photo: 'foto.webp', // arquivo dentro da pasta public
-  email: null, // 'nome@exemplo.com'
-  linkedin: null, // 'https://www.linkedin.com/in/usuario'
-  resume: null, // 'curriculo.pdf', com o arquivo dentro da pasta public
+  email: 'theomichielin@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/theo-haag-coelho-michielin-a258b2412/',
+  resume: 'https://lattes.cnpq.br/7253775279209469',
 }
 
 export const path = [

@@ -5,9 +5,9 @@ import { WaveField } from './WaveField'
 import './Contact.css'
 
 const contacts = [
-  { label: 'E-mail', icon: 'email', href: profile.email && `mailto:${profile.email}` },
+  { label: profile.email, icon: 'email', href: `mailto:${profile.email}` },
   { label: 'LinkedIn', icon: 'linkedin', href: profile.linkedin },
-  { label: 'Currículo', icon: 'resume', href: profile.resume },
+  { label: 'Currículo Lattes', icon: 'resume', href: profile.resume },
   { label: 'GitHub', icon: 'github', href: profile.github },
 ]
 
@@ -27,17 +27,10 @@ export function Contact() {
       <ul className="contact__list">
         {contacts.map(({ label, icon, href }) => (
           <li key={label}>
-            {href ? (
-              <a href={href}>
-                <Icon name={icon} />
-                {label}
-              </a>
-            ) : (
-              <span>
-                <Icon name={icon} />
-                {label} (a preencher)
-              </span>
-            )}
+            <a href={href}>
+              <Icon name={icon} />
+              {label}
+            </a>
           </li>
         ))}
       </ul>

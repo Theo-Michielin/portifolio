@@ -43,16 +43,9 @@ Para mudar um texto, quase sempre basta editar um arquivo em `src/data`.
 - **Conteúdo separado dos componentes.** Para incluir um projeto, basta mais um item em `src/data/projects.js`, com as telas em `screens`.
 - **Animação com limite.** Ela para quando a capa sai da tela, tem botão de pausa e começa parada para quem prefere menos movimento.
 
-## Antes de publicar
+## Dados pessoais
 
-Preencha em `src/data/profile.js`:
-
-- `photo`: coloque a imagem na pasta `public` e escreva o nome do arquivo. Ela é cortada em círculo, com o rosto no centro
-- `email`
-- `linkedin`
-- `resume`: coloque o PDF na pasta `public` e escreva o nome do arquivo
-
-Enquanto estiverem com `null`, o site mostra um espaço reservado no lugar.
+Foto, e-mail, LinkedIn e currículo ficam em `src/data/profile.js`. Para trocar a foto, coloque a imagem na pasta `public` e escreva o nome do arquivo em `photo`. Ela é cortada em círculo, com o rosto no centro.
 
 ## Como publicar
 
