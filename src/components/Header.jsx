@@ -1,12 +1,5 @@
 import './Header.css'
 
-const sections = [
-  { label: 'Projetos', href: '#projetos' },
-  { label: 'Habilidades', href: '#habilidades' },
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Contato', href: '#contato' },
-]
-
 export function Header() {
   return (
     <header className="header">
@@ -14,13 +7,9 @@ export function Header() {
         Pular para o conteúdo
       </a>
       <nav aria-label="Seções da página">
-        <ul className="header__links">
-          {sections.map((section) => (
-            <li key={section.href}>
-              <a href={section.href}>{section.label}</a>
-            </li>
-          ))}
-        </ul>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
       </nav>
     </header>
   )

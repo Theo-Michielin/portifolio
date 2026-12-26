@@ -1,34 +1,8 @@
 .projects {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-xl);
 }
 
-/* O projeto em destaque muda de layout conforme a própria largura. */
-.projects > .project {
-  container-type: inline-size;
-}
-
-.projects__pair {
-  display: grid;
-  gap: var(--space-5);
-}
-
-@media (min-width: 64rem) {
-  .projects__pair {
-    grid-template-columns: 1fr 1fr;
-    column-gap: clamp(3rem, 6vw, 6rem);
-    row-gap: 0;
-    padding-top: var(--space-4);
-  }
-
-  /* Alinha título, evidência, texto e rodapé dos dois projetos. */
-  .projects__pair .project {
-    display: grid;
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-  }
-
-  .projects__pair .project__story {
-    align-content: start;
-  }
+.projects > h2 {
+  margin-bottom: calc(var(--space-l) - var(--space-xl));
 }

@@ -2,7 +2,7 @@
 
 Site pessoal com meus projetos, habilidades, formação e contato. Feito com React, Vite e CSS puro.
 
-A capa é uma simulação de interferência entre duas ondas, desenhada em canvas. Dá para mudar a distância entre as fontes e o comprimento de onda, e o texto mostra em quantas direções as ondas se reforçam.
+A capa é uma simulação de interferência, desenhada em canvas. A foto emite uma onda, o cursor emite outra e os pontos marcam onde as cristas se cruzam.
 
 ## Como rodar
 
@@ -28,10 +28,10 @@ Depois é só abrir http://localhost:5173.
 index.html          título, descrição e dados para buscadores
 public/             favicon, robots.txt e imagem de compartilhamento
 src/
-├── data/           textos dos projetos, habilidades, formação e contato
+├── data/           textos dos projetos, formação e contato
 ├── components/     cada componente com o seu CSS ao lado
 ├── styles/         cores, fontes, espaçamentos e estilos gerais
-├── waves.js        cálculo das ondas, separado do desenho
+├── waves.js        cálculo das cristas e dos cruzamentos
 └── App.jsx         ordem das seções
 ```
 
@@ -40,18 +40,19 @@ Para mudar um texto, quase sempre basta editar um arquivo em `src/data`.
 ## Decisões
 
 - **Sem roteador nem biblioteca de componentes.** É uma página só, e o CSS dá conta do layout.
-- **Conteúdo separado dos componentes.** Um projeto novo entra em `src/data/projects.js` e depois em `src/components/Projects.jsx`.
+- **Conteúdo separado dos componentes.** Para incluir um projeto, basta mais um item em `src/data/projects.js`.
 - **Animação com limite.** Ela para quando a capa sai da tela, tem botão de pausa e começa parada para quem prefere menos movimento.
 
 ## Antes de publicar
 
 Preencha em `src/data/profile.js`:
 
+- `photo`: coloque a imagem na pasta `public` e escreva o nome do arquivo. Ela é cortada em círculo, com o rosto no centro
 - `email`
 - `linkedin`
 - `resume`: coloque o PDF na pasta `public` e escreva o nome do arquivo
 
-Enquanto estiverem com `null`, esses campos aparecem no site como "A preencher".
+Enquanto estiverem com `null`, o site mostra um espaço reservado no lugar.
 
 ## Como publicar
 

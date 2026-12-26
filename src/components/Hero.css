@@ -1,58 +1,77 @@
 .hero {
-  background: var(--green);
-  color: var(--white);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: var(--space-m) var(--space-l);
+  min-height: 100svh;
+  padding: 6rem var(--page-margin) var(--space-m);
+  overflow: hidden;
 }
 
-.hero__intro {
-  padding: 5.5rem var(--page-margin) var(--space-4);
-}
-
-.hero__name {
-  font-size: clamp(3.6rem, 17vw, 6rem);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.88;
+.hero h1 {
+  font-size: clamp(3.5rem, 9.5vw, 9.5rem);
+  line-height: 0.92;
 }
 
 .hero__role {
-  max-width: 27em;
-  margin-top: var(--space-3);
-  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
-  line-height: 1.45;
+  margin-top: var(--space-m);
+  font-size: var(--text-large);
 }
 
-.hero__goal {
-  max-width: 27em;
-  margin-top: var(--space-2);
-  color: var(--mint);
-  font-size: clamp(1.0625rem, 1.3vw, 1.2rem);
-}
-
-.hero__goal strong {
-  color: var(--white);
+.hero__role + p {
+  color: var(--muted);
+  font-size: var(--text-large);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-3);
-  margin-top: var(--space-4);
+  gap: var(--space-s) var(--space-m);
+  margin-top: var(--space-m);
 }
 
-@media (min-width: 60rem) {
+.hero__note {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.hero__note button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.hero__note button:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 44rem) {
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: min(100svh, 60rem);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    padding-top: 5.5rem;
+  }
+
+  .hero .portrait {
+    width: 56vw;
+    order: -1;
+    justify-self: end;
   }
 
   .hero__intro {
-    align-self: center;
-    padding-block: 6rem var(--space-5);
-  }
-
-  .hero__name {
-    font-size: clamp(5.5rem, 9.6vw, 10rem);
+    align-self: end;
   }
 }

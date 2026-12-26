@@ -1,44 +1,60 @@
-import { useEffect, useRef, useState } from 'react'
-import { countReinforcedDirections, waveHeight } from '../waves'
+import { useEffect, useRef } from 'react'
+import { crestCrossings, crestRadii } from '../waves'
 import './WaveField.css'
 
-const DOT_SPACING = 13
-const LARGEST_DOT = 5.6
-const SOURCE_RADIUS = 8
-const RADIANS_PER_SECOND = 1.6
+const CRESTS_PER_SECOND = 0.35
+const FULL_TURN = Math.PI * 2
 
-function drawWaves(canvas, { wavelength, sourceDistance, phase }) {
-  const context = canvas.getContext('2d')
-  const { clientWidth: width, clientHeight: height } = canvas
-  const styles = getComputedStyle(canvas)
-  const sources = [
-    { x: width / 2, y: (height - sourceDistance) / 2 },
-    { x: width / 2, y: (height + sourceDistance) / 2 },
-  ]
+function wavelengthFor(canvas) {
+  return canvas.clientWidth < 700 ? 38 : 54
+}
 
-  context.clearRect(0, 0, width, height)
+// A onda perde força quanto mais longe está da fonte.
+function strengthAt(radius, reach) {
+  return (1 - radius / reach) ** 1.4
+}
 
-  context.fillStyle = styles.color
-  context.beginPath()
-  for (let y = DOT_SPACING / 2; y < height; y += DOT_SPACING) {
-    for (let x = DOT_SPACING / 2; x < width; x += DOT_SPACING) {
-      const waveLevel = (waveHeight(x, y, sources, wavelength, phase) + 1) / 2
-      const radius = waveLevel * LARGEST_DOT
-      context.moveTo(x + radius, y)
-      context.arc(x, y, radius, 0, Math.PI * 2)
-    }
-  }
-  context.fill()
-
-  context.fillStyle = styles.getPropertyValue('--source-color')
-  for (const source of sources) {
+function drawCrests(context, source, radii, reach) {
+  for (const radius of radii) {
+    context.globalAlpha = 0.34 * strengthAt(radius, reach)
     context.beginPath()
-    context.arc(source.x, source.y, SOURCE_RADIUS, 0, Math.PI * 2)
-    context.fill()
+    context.arc(source.x, source.y, radius, 0, FULL_TURN)
+    context.stroke()
   }
 }
 
-// Ajusta a resolução do canvas ao tamanho na tela para os pontos ficarem nítidos.
+function drawWaves(canvas, first, second, phase) {
+  const context = canvas.getContext('2d')
+  const { clientWidth: width, clientHeight: height } = canvas
+  const styles = getComputedStyle(canvas)
+  const wavelength = wavelengthFor(canvas)
+  const firstReach = Math.hypot(width, height) * 0.8
+  const secondReach = firstReach * 0.5
+  const firstRadii = crestRadii(firstReach, wavelength, phase)
+  const secondRadii = crestRadii(secondReach, wavelength, phase)
+
+  context.clearRect(0, 0, width, height)
+  context.strokeStyle = styles.color
+  context.lineWidth = 1
+  drawCrests(context, first, firstRadii, firstReach)
+  drawCrests(context, second, secondRadii, secondReach)
+
+  context.fillStyle = styles.getPropertyValue('--accent')
+  for (const firstRadius of firstRadii) {
+    for (const secondRadius of secondRadii) {
+      const strength =
+        strengthAt(firstRadius, firstReach) * strengthAt(secondRadius, secondReach)
+      context.globalAlpha = Math.min(1, strength * 3)
+      for (const point of crestCrossings(first, firstRadius, second, secondRadius)) {
+        context.beginPath()
+        context.arc(point.x, point.y, 1 + 4 * strength, 0, FULL_TURN)
+        context.fill()
+      }
+    }
+  }
+}
+
+// Ajusta a resolução do canvas ao tamanho na tela para as linhas ficarem nítidas.
 function fitCanvasToScreen(canvas) {
   const pixelRatio = Math.min(window.devicePixelRatio, 2)
   canvas.width = canvas.clientWidth * pixelRatio
@@ -46,107 +62,105 @@ function fitCanvasToScreen(canvas) {
   canvas.getContext('2d').scale(pixelRatio, pixelRatio)
 }
 
-function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+function centerOf(element, canvas) {
+  const box = element.getBoundingClientRect()
+  const canvasBox = canvas.getBoundingClientRect()
+  return {
+    x: box.left + box.width / 2 - canvasBox.left,
+    y: box.top + box.height / 2 - canvasBox.top,
+  }
 }
 
-export function WaveField() {
+// Sem cursor, a segunda fonte passeia devagar, abaixo e à esquerda da primeira.
+function restingPosition(first, wavelength, time) {
+  return {
+    x: first.x - wavelength * (5.5 + Math.sin(time * 0.3)),
+    y: first.y + wavelength * (4.5 + Math.cos(time * 0.23)),
+  }
+}
+
+// Ondas que saem de um elemento (sourceRef) e se cruzam com as do cursor.
+export function WaveField({ sourceRef, isMoving }) {
   const canvasRef = useRef(null)
-  const phaseRef = useRef(0)
-  const [wavelength, setWavelength] = useState(78)
-  const [sourceDistance, setSourceDistance] = useState(200)
-  const [isPlaying, setIsPlaying] = useState(() => !prefersReducedMotion())
+  const timeRef = useRef(0)
 
   useEffect(() => {
     const canvas = canvasRef.current
-    const draw = () =>
-      drawWaves(canvas, { wavelength, sourceDistance, phase: phaseRef.current })
-
-    const resizeObserver = new ResizeObserver(() => {
-      fitCanvasToScreen(canvas)
-      draw()
-    })
-    resizeObserver.observe(canvas)
-
-    return () => resizeObserver.disconnect()
-  }, [wavelength, sourceDistance])
-
-  useEffect(() => {
-    if (!isPlaying) return
-
-    const canvas = canvasRef.current
+    const area = canvas.parentElement
+    const rest = () =>
+      restingPosition(
+        centerOf(sourceRef.current, canvas),
+        wavelengthFor(canvas),
+        timeRef.current,
+      )
+    let pointer = null
+    let second = rest()
     let frameId
     let previousTime
 
-    const animate = (time) => {
-      const elapsedSeconds = (time - (previousTime ?? time)) / 1000
-      previousTime = time
-      phaseRef.current += elapsedSeconds * RADIANS_PER_SECOND
-      drawWaves(canvas, { wavelength, sourceDistance, phase: phaseRef.current })
+    const draw = () => {
+      const phase = (timeRef.current * CRESTS_PER_SECOND) % 1
+      drawWaves(canvas, centerOf(sourceRef.current, canvas), second, phase)
+    }
+
+    const animate = (now) => {
+      const elapsedSeconds = Math.min((now - (previousTime ?? now)) / 1000, 0.1)
+      previousTime = now
+      timeRef.current += elapsedSeconds
+
+      // A segunda fonte segue o cursor com um pequeno atraso.
+      const target = pointer ?? rest()
+      const step = 1 - Math.exp(-elapsedSeconds * 5)
+      second = {
+        x: second.x + (target.x - second.x) * step,
+        y: second.y + (target.y - second.y) * step,
+      }
+
+      draw()
       frameId = requestAnimationFrame(animate)
     }
+
+    const followPointer = (event) => {
+      const box = canvas.getBoundingClientRect()
+      pointer = { x: event.clientX - box.left, y: event.clientY - box.top }
+      if (!isMoving) {
+        second = pointer
+        draw()
+      }
+    }
+    const forgetPointer = () => {
+      pointer = null
+    }
+
+    const resizeObserver = new ResizeObserver(() => {
+      fitCanvasToScreen(canvas)
+      if (!pointer) second = rest()
+      draw()
+    })
 
     // A animação só roda enquanto a figura está visível.
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frameId)
       previousTime = undefined
-      if (entry.isIntersecting) frameId = requestAnimationFrame(animate)
+      if (isMoving && entry.isIntersecting) frameId = requestAnimationFrame(animate)
     })
+
+    resizeObserver.observe(canvas)
+    resizeObserver.observe(sourceRef.current)
     visibilityObserver.observe(canvas)
+    area.addEventListener('pointermove', followPointer)
+    area.addEventListener('pointerdown', followPointer)
+    area.addEventListener('pointerleave', forgetPointer)
 
     return () => {
-      visibilityObserver.disconnect()
       cancelAnimationFrame(frameId)
+      resizeObserver.disconnect()
+      visibilityObserver.disconnect()
+      area.removeEventListener('pointermove', followPointer)
+      area.removeEventListener('pointerdown', followPointer)
+      area.removeEventListener('pointerleave', forgetPointer)
     }
-  }, [isPlaying, wavelength, sourceDistance])
+  }, [sourceRef, isMoving])
 
-  const distanceInWavelengths = (sourceDistance / wavelength).toLocaleString('pt-BR', {
-    maximumFractionDigits: 1,
-  })
-  const directions = countReinforcedDirections(sourceDistance, wavelength)
-
-  return (
-    <figure className="wave-field">
-      <canvas
-        ref={canvasRef}
-        className="wave-field__canvas"
-        role="img"
-        aria-label="Simulação de duas ondas circulares que se cruzam. Os pontos crescem onde elas se somam e somem onde se anulam."
-      />
-      <figcaption className="wave-field__panel">
-        <label className="wave-field__control">
-          Distância entre as fontes
-          <input
-            type="range"
-            min="40"
-            max="280"
-            value={sourceDistance}
-            onChange={(event) => setSourceDistance(Number(event.target.value))}
-          />
-        </label>
-        <label className="wave-field__control">
-          Comprimento de onda
-          <input
-            type="range"
-            min="52"
-            max="130"
-            value={wavelength}
-            onChange={(event) => setWavelength(Number(event.target.value))}
-          />
-        </label>
-        <button
-          type="button"
-          className="wave-field__toggle"
-          onClick={() => setIsPlaying(!isPlaying)}
-        >
-          {isPlaying ? 'Pausar' : 'Animar'}
-        </button>
-        <p className="wave-field__reading">
-          Começo Engenharia Física na UFRGS, então a capa é uma simulação. Com as fontes a{' '}
-          {distanceInWavelengths} comprimentos de onda, as ondas se reforçam em {directions}{' '}
-          {directions === 1 ? 'direção' : 'direções'} de cada lado.
-        </p>
-      </figcaption>
-    </figure>
-  )
+  return <canvas ref={canvasRef} className="wave-field" aria-hidden="true" />
 }

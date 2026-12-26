@@ -1,37 +1,33 @@
 .header {
   position: absolute;
+  inset: 0 0 auto;
   z-index: 1;
-  width: 100%;
-  padding: var(--space-2) var(--page-margin);
-  color: var(--white);
+  padding: var(--space-s) var(--page-margin);
 }
 
-.header__links {
+.header nav {
   display: flex;
-  gap: clamp(1rem, 3vw, 2rem);
+  gap: var(--space-m);
 }
 
-.header__links a {
-  display: inline-block;
-  padding-block: 0.5rem;
+.header nav a {
+  padding-block: 0.6rem;
   text-decoration: none;
 }
 
-.header__links a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--red);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.4em;
+.header nav a:hover {
+  color: var(--accent);
 }
 
 .skip-link {
   position: absolute;
-  top: -5rem;
-  padding: var(--space-1) var(--space-2);
-  background: var(--white);
-  color: var(--green-ink);
+  left: var(--page-margin);
+  top: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--ground);
 }
 
-.skip-link:focus {
-  top: var(--space-1);
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
 }

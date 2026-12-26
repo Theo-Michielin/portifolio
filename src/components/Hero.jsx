@@ -1,35 +1,41 @@
+import { useRef, useState } from 'react'
 import { profile } from '../data/profile'
+import { Portrait } from './Portrait'
 import { WaveField } from './WaveField'
 import './Hero.css'
 
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 export function Hero() {
+  const portraitRef = useRef(null)
+  const [isMoving, setIsMoving] = useState(() => !prefersReducedMotion())
+
   return (
     <section className="hero" aria-labelledby="nome">
+      <WaveField sourceRef={portraitRef} isMoving={isMoving} />
+
       <div className="hero__intro">
-        <h1 id="nome" className="hero__name">
-          {profile.name}
-        </h1>
-        <p className="hero__role">
-          Desenvolvedor web em início de carreira. React no frontend, PHP e Laravel no
-          backend.
-        </p>
-        <p className="hero__goal">
-          Busco <strong>estágio ou vaga júnior</strong> em desenvolvimento web, frontend ou
-          full-stack.
-        </p>
+        <h1 id="nome">{profile.name}</h1>
+        <p className="hero__role">Desenvolvedor web, React e Laravel.</p>
+        <p>Busco estágio ou vaga júnior.</p>
         <div className="hero__actions">
           <a className="button" href="#contato">
             Falar comigo
           </a>
-          <a className="text-link" href="#projetos">
-            Ver projetos
-          </a>
-          <a className="text-link" href={profile.github}>
-            GitHub
-          </a>
+          <a href={profile.github}>GitHub</a>
         </div>
       </div>
-      <WaveField />
+
+      <Portrait ref={portraitRef} />
+
+      <div className="hero__note">
+        <p>Mova o cursor ou toque na tela: você é a segunda onda.</p>
+        <button type="button" onClick={() => setIsMoving(!isMoving)}>
+          {isMoving ? 'Pausar' : 'Animar'}
+        </button>
+      </div>
     </section>
   )
 }
