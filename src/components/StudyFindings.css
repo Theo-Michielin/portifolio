@@ -1,0 +1,23 @@
+.findings {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--mint-light);
+  text-align: left;
+  line-height: 1.45;
+}
+
+.findings th,
+.findings td {
+  width: 50%;
+  padding: var(--space-2);
+  vertical-align: top;
+}
+
+.findings td {
+  border-top: 1px solid var(--line);
+}
+
+.findings th:last-child,
+.findings td:last-child {
+  background: var(--mint);
+}
