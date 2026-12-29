@@ -1,3 +1,5 @@
+import miralumeDesktopScreen from '../assets/miralume-computador.webp'
+import miralumeMobileScreen from '../assets/miralume-celular.webp'
 import provisionsScreen from '../assets/provisoes.webp'
 import tasksErrorScreen from '../assets/tarefas-erro.webp'
 import tasksListScreen from '../assets/tarefas-lista.webp'
@@ -32,6 +34,44 @@ export const projects = [
       {
         title: 'O que falta',
         text: 'Cadastro e listagem funcionam. Edição e exclusão ainda não.',
+      },
+    ],
+  },
+  {
+    id: 'miralume',
+    title: 'Miralume',
+    summary: 'Página de uma joalheria e ótica que leva o cliente direto ao WhatsApp.',
+    kind: 'Projeto conceitual',
+    role: 'Projeto individual. A loja, os contatos e as avaliações são fictícios.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    repository: 'https://github.com/Theo-Michielin/miralume-joalheria-otica',
+    demo: 'https://theo-michielin.github.io/miralume-joalheria-otica/',
+    screens: [
+      {
+        src: miralumeDesktopScreen,
+        width: 1600,
+        height: 1000,
+        alt: 'Abertura da página no computador: o título “Joias e óculos na mesma vitrine” ao lado de uma foto de óculos e anel.',
+      },
+      {
+        src: miralumeMobileScreen,
+        width: 585,
+        height: 1200,
+        alt: 'A mesma abertura no celular, com a foto acima do título.',
+      },
+    ],
+    details: [
+      {
+        title: 'O que tem',
+        text: 'Vitrine com filtro por categoria, menu no celular, perguntas frequentes e layout para celular, tablet e computador.',
+      },
+      {
+        title: 'Como funciona',
+        text: 'Cada botão abre o WhatsApp com a mensagem pronta. Os dados da loja ficam em um só lugar do código.',
+      },
+      {
+        title: 'O que falta',
+        text: 'Os contatos são de exemplo, então o WhatsApp abre sem um destinatário.',
       },
     ],
   },
