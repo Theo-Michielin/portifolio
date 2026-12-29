@@ -18,6 +18,25 @@
   background: #0a5a51;
 }
 
+.project-visual--miralume {
+  background: #c9b79c;
+}
+
+/* A tela do celular fica na frente da tela do computador. */
+.project-visual--miralume img {
+  position: absolute;
+  left: 7%;
+  top: 14%;
+  width: 74%;
+}
+
+.project-visual--miralume img + img {
+  left: auto;
+  right: 7%;
+  top: 26%;
+  width: 21%;
+}
+
 .project-visual--resgate {
   background: #40231e;
 }
